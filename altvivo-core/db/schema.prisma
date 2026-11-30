@@ -888,6 +888,7 @@ model AdvisoryBoardMember {
   photoUrl        String?  @map("photo_url") @db.VarChar(1024) /// https URL (R2 public bucket / CDN)
   photoAlt        String?  @map("photo_alt") @db.VarChar(300)
   specializations String[] @default([])
+  categories      String[] @default([]) /// advisor categories: SCIENTIFIC | ACADEMIC | FINANCIAL | REGULATORY | LEGAL_IP | TECHNOLOGY | GROWTH
   orcidId         String?  @map("orcid_id") @db.VarChar(19)
   scholarUrl      String?  @map("scholar_url") @db.VarChar(500)
   linkedinUrl     String?  @map("linkedin_url") @db.VarChar(500)

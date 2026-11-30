@@ -288,6 +288,12 @@ export default function TermsPage() {
           {L.address ? " or to our registered address" : ""}.
         </li>
         <li>
+          <strong>Advisory Board.</strong> Members of our Advisory Board give independent, honorary guidance in the areas for which they are appointed, such as
+          science, curriculum, regulation and ethics, finance, law and intellectual property, technology or growth. They are not directors, officers, employees or
+          agents of {L.entity}, do not manage the Services, owe you no fiduciary or professional duty, and cannot make commitments on our behalf. Their listing on
+          our website does not mean that their institutions endorse AltVivo. Responsibility for the Services and for every decision about them rests with us alone.
+        </li>
+        <li>
           <strong>Force majeure.</strong> Neither party is liable for delay caused by events beyond its reasonable control.
         </li>
         <li>

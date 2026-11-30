@@ -51,6 +51,8 @@ const PlanPatchBody = z
   .refine((b) => Object.keys(b).some((k) => k !== 'reason' && k !== 'totpCode'), 'Nothing to change');
 
 const url = (re: RegExp, msg: string) => z.string().trim().max(500).regex(re, msg);
+/** Advisor categories; kept in step with the DB CHECK (migration 20261130000000) and altvivo-web/src/lib/advisory.ts. */
+const ADVISOR_CATEGORIES = ['SCIENTIFIC', 'ACADEMIC', 'FINANCIAL', 'REGULATORY', 'LEGAL_IP', 'TECHNOLOGY', 'GROWTH'] as const;
 const AdvisoryFields = z.object({
   slug: z.string().trim().toLowerCase().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(80),
   honorific: z.string().trim().max(20).nullable().optional(),
@@ -62,6 +64,11 @@ const AdvisoryFields = z.object({
   photoUrl: url(/^https:\/\/[^\s<>"]+$/, 'https URL required').nullable().optional(),
   photoAlt: z.string().trim().max(300).nullable().optional(),
   specializations: z.array(z.string().trim().min(1).max(60)).max(12).default([]),
+  categories: z
+    .array(z.enum(ADVISOR_CATEGORIES))
+    .max(ADVISOR_CATEGORIES.length)
+    .transform((c) => [...new Set(c)])
+    .default([]),
   orcidId: z.string().regex(/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/).nullable().optional(),
   scholarUrl: url(/^https:\/\/scholar\.google\.[a-z.]{2,10}\/[^\s<>"]*$/, 'Google Scholar URL required').nullable().optional(),
   linkedinUrl: url(/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/[^\s<>"]*$/, 'LinkedIn URL required').nullable().optional(),

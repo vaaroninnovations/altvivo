@@ -6,10 +6,11 @@ import { LoadState, PageHeader, adminError, useAdmin } from "@/components/admin/
 import { Dialog, Switch } from "@/components/client";
 import { Alert, Button, ButtonLink, Card, Field, Pill } from "@/components/ui";
 import { api } from "@/lib/api";
+import { ADVISOR_CATEGORIES, advisorCategoryLabel, type AdvisorCategory } from "@/lib/advisory";
 import type { AdvisoryMember } from "@/lib/types";
 import { CARD_SIZES, cardBlob, renderWelcomeCard, type CardFormat } from "./welcome-card";
 
-type Member = AdvisoryMember & { id: string; sortOrder: number; isPublished: boolean; featured: boolean; userId: string | null; updatedAt: string };
+type Member = AdvisoryMember & { categories: string[]; id: string; sortOrder: number; isPublished: boolean; featured: boolean; userId: string | null; updatedAt: string };
 
 const EMPTY = {
   slug: "",
@@ -22,6 +23,7 @@ const EMPTY = {
   photoUrl: "",
   photoAlt: "",
   specializations: "",
+  categories: [] as string[],
   orcidId: "",
   scholarUrl: "",
   linkedinUrl: "",
@@ -52,6 +54,7 @@ const toForm = (m: Member): Form => ({
   photoUrl: m.photoUrl ?? "",
   photoAlt: m.photoAlt ?? "",
   specializations: m.specializations.join(", "),
+  categories: m.categories ?? [],
   orcidId: m.orcidId ?? "",
   scholarUrl: m.scholarUrl ?? "",
   linkedinUrl: m.linkedinUrl ?? "",
@@ -76,6 +79,7 @@ const toBody = (f: Form) => {
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean),
+    categories: ADVISOR_CATEGORIES.map((c) => c.id).filter((id) => f.categories.includes(id)),
     orcidId: opt(f.orcidId.replace(/^https?:\/\/orcid\.org\//, "")),
     scholarUrl: opt(f.scholarUrl),
     linkedinUrl: opt(f.linkedinUrl),
@@ -219,6 +223,11 @@ export function AdvisoryView() {
                   {m.designation} · {m.affiliation}
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1">
+                  {(m.categories ?? []).map((c) => (
+                    <Pill key={c} tone="muted">
+                      {advisorCategoryLabel(c)}
+                    </Pill>
+                  ))}
                   {m.isPublished ? <Pill tone="live">published</Pill> : <Pill tone="muted">draft</Pill>}
                   {m.featured && <Pill tone="accent">featured</Pill>}
                   {!m.photoUrl && <Pill tone="soon">no photo</Pill>}
@@ -321,7 +330,9 @@ function MemberDialog({ member, photoUploads, onClose, onSaved }: { member: Memb
     setPreview(next ? URL.createObjectURL(next) : null);
     if (next && !f.photoAlt.trim()) setF((c) => ({ ...c, photoAlt: c.fullName.trim() ? `Portrait of ${c.fullName.trim()}` : "" }));
   }
-  const set = (k: keyof Form) => (e: { target: { value: string } }) =>
+  const toggleCategory = (id: AdvisorCategory, on: boolean) =>
+    setF((c) => ({ ...c, categories: on ? [...c.categories, id] : c.categories.filter((x) => x !== id) }));
+  const set = (k: Exclude<keyof Form, "categories" | "isPublished" | "featured">) => (e: { target: { value: string } }) =>
     setF((cur) => ({ ...cur, [k]: e.target.value, ...(k === "fullName" && !slugTouched ? { slug: slugify(e.target.value) } : {}) }));
 
   async function submit(e: FormEvent) {
@@ -388,6 +399,23 @@ function MemberDialog({ member, photoUploads, onClose, onSaved }: { member: Memb
             <input id="m-spec" className="field" value={f.specializations} onChange={set("specializations")} />
           </Field>
         </div>
+        <fieldset className="rounded-xl border border-line p-4">
+          <legend className="px-1 text-sm font-medium">Advisor category</legend>
+          <p className="mb-3 text-xs text-subtle">
+            Tick every area this member advises on. It scopes the role in their terms of engagement; it is not shown on the public site.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {ADVISOR_CATEGORIES.map((c) => (
+              <label key={c.id} className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-line p-3 text-sm has-[:checked]:border-accent has-[:checked]:bg-accent-soft">
+                <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]" checked={f.categories.includes(c.id)} onChange={(e) => toggleCategory(c.id, e.target.checked)} />
+                <span>
+                  <span className="block font-medium">{c.label}</span>
+                  <span className="block text-xs text-muted">{c.scope}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <Field label="Biography" id="m-bio" hint={`${f.bio.trim().length} / 5000 characters`}>
           <textarea id="m-bio" rows={6} className="field" required minLength={10} maxLength={5000} value={f.bio} onChange={set("bio")} />
         </Field>

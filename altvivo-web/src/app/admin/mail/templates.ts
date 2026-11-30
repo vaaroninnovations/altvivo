@@ -53,16 +53,16 @@ Greetings from AltVivo!
 
 AltVivo is a platform dedicated to advancing alternatives to animal experimentation in education and research through [virtual laboratories, in-silico models, simulations and training resources]. Our goal is to support the 3Rs (Replacement, Reduction and Refinement) by giving students, educators and researchers credible, scientifically sound tools that reduce reliance on live animals.
 
-In recognition of your distinguished contributions to [field, e.g. pharmacology / toxicology / life sciences education], we are honoured to invite you to join the AltVivo Advisory Board as an Advisory Member.
+In recognition of your distinguished contributions to [field, e.g. pharmacology / toxicology / life sciences education], we are honoured to invite you to join the AltVivo Advisory Board as an Advisory Member, in the role of [Advisor category, e.g. Scientific Advisor / Academic and Curriculum Advisor].
 
 As an Advisory Member, you would be invited to:
-• Offer strategic guidance on the scientific direction and academic relevance of the platform
-• Review selected content or modules for scientific accuracy, as and when convenient
+• Offer strategic guidance in your area, [e.g. the scientific accuracy and validation of our models / the alignment of our modules with PCI and UGC syllabi]
+• Review selected content or modules, as and when convenient
 • Suggest improvements, emerging research areas and collaboration opportunities
 • Help promote ethical, humane and alternative approaches in teaching and research
 • Join online advisory meetings, approximately [two] times a year
 
-This is an honorary position. It carries no financial obligation and no fixed time commitment. The term will be [two years], renewable by mutual consent.
+This is an honorary, advisory position. It carries no financial obligation, no fixed time commitment and no management role: it is not a directorship and carries none of a director's legal duties. The term will be [two years], renewable by mutual consent. When you accept, we will send you a short note of the terms of engagement.
 
 Consent for website listing
 With your permission, we would like to list you as an Advisory Member on the AltVivo website and in our official communications, with your name, title, designation, institution, a professional photograph and a short bio (50–100 words). Nothing will be published without your approval, and you may ask for your details to be updated or removed at any time.
@@ -87,7 +87,7 @@ AltVivo
     subject: "Welcome to the AltVivo Advisory Board",
     body: `Dear [Dr./Prof. Last Name],
 
-Thank you for accepting our invitation. It is a pleasure to welcome you to the AltVivo Advisory Board as an Advisory Member.
+Thank you for accepting our invitation. It is a pleasure to welcome you to the AltVivo Advisory Board as an Advisory Member, in the role of [Advisor category].
 
 Your term begins on [start date] and you will remain on the Board until [end date]. The term can be renewed by mutual consent before it ends.
 
@@ -105,6 +105,54 @@ As an Advisory Member, we will invite you to:
 This remains an honorary position, with no financial obligation and no fixed time commitment. We will write to you ahead of the first advisory meeting with the agenda.
 
 Thank you once again for lending your expertise to AltVivo's mission of humane, alternative approaches in teaching and research. We look forward to working with you.
+
+Warm regards,
+Dr. Vara Prasad Saka
+Founder
+AltVivo, Aaron Innovations
+hello@altvivo.bio | https://altvivo.bio`,
+  },
+  {
+    id: "advisory-board-terms",
+    label: "Terms of engagement: Advisory Board member",
+    subject: "Your role on the AltVivo Advisory Board: terms of engagement",
+    body: `Dear [Dr./Prof. Last Name],
+
+Thank you again for joining the AltVivo Advisory Board. So that we share the same understanding of your role, this note sets out the terms on which you advise us. It needs no signature; please reply to confirm that you are content with it, or tell us anything you would like changed.
+
+1. Your role
+You serve as [Advisor category, e.g. Scientific Advisor] for a term from [start date] to [end date], renewable by mutual consent. In that role we may ask you to:
+[Keep the lines for the categories that apply and delete the rest.]
+• Scientific Advisor: review the technical accuracy of our models and content, our R&D and validation methods, alignment with domain standards, and our publication or validation strategy.
+• Academic / Curriculum Advisor: help align our modules with university syllabi and regulators (PCI, UGC, AICTE), shape learning outcomes, and open doors to institutional pilots.
+• Financial Advisor: advise on pricing, unit economics, budgeting and cash flow, grant applications, fundraising strategy and valuation benchmarks.
+• Regulatory & Compliance Advisor: advise on statutory approvals, ethical frameworks (CCSEA, CDSCO, the 3Rs), data privacy and sector certifications.
+• Legal & IP Advisor: review founder and vendor agreements, entity structure, copyright, patent and trademark strategy, and licensing terms.
+• Technology / Product Advisor: review system architecture, AI/ML workflows, scalability, security, build-versus-buy choices and the product roadmap.
+• Business & Growth Advisor: advise on sales channels, institutional outreach, positioning and strategic partnerships.
+
+2. Advisory, not management
+Your role is advisory only. You are not a director, officer, employee, partner or agent of Aaron Innovations, you take no part in day-to-day management, and you owe none of the fiduciary or statutory duties of a director. You have no authority to make commitments, sign documents or speak for AltVivo, and decisions on your advice remain ours. Where you hold a professional qualification (for example in law or accountancy), your general guidance as an advisor is not formal professional advice; if we need that, we will engage you or another adviser separately.
+
+3. Time and recognition
+The position is honorary, with no fixed time commitment: we ask for your help as and when it suits you, and about [two] online meetings a year. [There is no fee. / Any fee, honorarium or equity will be agreed separately in writing.] We will reimburse reasonable expenses that we approve in writing beforehand.
+
+4. Confidentiality
+Please keep confidential any non-public information we share with you, such as plans, finances, code, unpublished data and user information, and use it only to advise us. This continues after your term ends. It does not cover information that is public or that you already held independently.
+
+5. Ideas and intellectual property
+AltVivo may use the suggestions and feedback you give in this role freely, without payment or attribution, and any work we build from them belongs to Aaron Innovations. Your own pre-existing work, research and publications remain yours; if we wish to use any of them, we will ask first.
+
+6. Independence and conflicts
+Please tell us of any interest that could conflict with your role, such as a position with a competing product or a vendor we are considering, so that we can agree how to handle it. Your institution's own rules on outside roles take precedence; please let us know if they require anything of us.
+
+7. Your profile
+With your consent, we show your name, designation, institution, photograph and bio on altvivo.bio and in our communications. Your listing does not imply that your institution endorses AltVivo. You may ask us at any time to change or remove your profile, and we will take it down within [seven] days of your term ending unless you agree otherwise.
+
+8. Ending the role
+Either of us may end the role at any time by email, without giving a reason. Sections 4 and 5 continue afterwards.
+
+Thank you for sharing your expertise with AltVivo. Please get in touch with any questions.
 
 Warm regards,
 Dr. Vara Prasad Saka
