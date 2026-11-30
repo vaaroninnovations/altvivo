@@ -2,11 +2,28 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, GraduationCap, Globe } from "lucide-react";
+import { ADVISOR_CATEGORIES } from "@/lib/advisory";
 import type { AdvisoryMember } from "@/lib/types";
 import { Dialog } from "./client";
 import { cx } from "./ui";
 
 const displayName = (m: AdvisoryMember) => [m.honorific, m.fullName].filter(Boolean).join(" ");
+/** Advisor type labels in the CMS order; unknown ids are skipped. */
+const advisorTypes = (m: AdvisoryMember) => ADVISOR_CATEGORIES.filter((c) => (m.categories ?? []).includes(c.id)).map((c) => c.label);
+
+function AdvisorType({ member, className }: { member: AdvisoryMember; className?: string }) {
+  const types = advisorTypes(member);
+  if (!types.length) return null;
+  return (
+    <ul className={cx("flex flex-wrap gap-1.5", className)} aria-label="Advisor type">
+      {types.map((t) => (
+        <li key={t} className="rounded-full border border-accent/30 bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-ink">
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function initials(name: string) {
   const parts = name.replace(/^(dr|prof|mr|ms|mrs)\.?\s+/i, "").split(/\s+/).filter(Boolean);
@@ -110,6 +127,7 @@ export function MemberCard({ member, compact = false }: { member: AdvisoryMember
           <p className="text-sm text-muted">{member.affiliation}</p>
         </div>
       </div>
+      <AdvisorType member={member} className="mt-4" />
       {member.specializations.length > 0 && (
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Research specialisations">
           {member.specializations.map((s) => (
@@ -133,6 +151,7 @@ export function MemberCard({ member, compact = false }: { member: AdvisoryMember
             {member.credentials && <p className="readout text-sm text-accent-ink">{member.credentials}</p>}
             <p className="mt-1 font-medium">{member.designation}</p>
             <p className="text-sm text-muted">{member.affiliation}</p>
+            <AdvisorType member={member} className="mt-3" />
           </div>
         </div>
         <div className="mt-5 space-y-3 text-sm leading-relaxed text-muted">

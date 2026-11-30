@@ -168,7 +168,7 @@ export function AdvisoryView() {
     <>
       <PageHeader
         title="Advisory board"
-        description="Profiles shown on /advisory-board. Drafts stay private until published; featured members are listed first on the landing page. Changes are audited and appear on the site within a minute."
+        description="Profiles shown on /advisory-board. Drafts stay private until published; featured members are listed first on the landing page. Changes are audited and appear on the site straight away."
         actions={
           <>
             <ButtonLink href="/advisory-board" variant="outline" target="_blank" rel="noopener">
@@ -402,7 +402,7 @@ function MemberDialog({ member, photoUploads, onClose, onSaved }: { member: Memb
         <fieldset className="rounded-xl border border-line p-4">
           <legend className="px-1 text-sm font-medium">Advisor category</legend>
           <p className="mb-3 text-xs text-subtle">
-            Tick every area this member advises on. It scopes the role in their terms of engagement; it is not shown on the public site.
+            Tick every area this member advises on. The advisor type is shown on their profile card on the About page and scopes the role in their terms of engagement.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {ADVISOR_CATEGORIES.map((c) => (

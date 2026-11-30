@@ -150,7 +150,7 @@ export default async function publicRoutes(app: FastifyInstance, d: Deps) {
       orderBy: [{ sortOrder: 'asc' }, { fullName: 'asc' }],
       select: {
         slug: true, honorific: true, fullName: true, credentials: true, designation: true, affiliation: true, bio: true,
-        photoUrl: true, photoAlt: true, specializations: true, orcidId: true, scholarUrl: true, linkedinUrl: true, websiteUrl: true,
+        photoUrl: true, photoAlt: true, specializations: true, categories: true, orcidId: true, scholarUrl: true, linkedinUrl: true, websiteUrl: true,
       },
     });
     reply.header('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');

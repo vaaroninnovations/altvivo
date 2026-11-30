@@ -59,10 +59,10 @@ export async function getCatalog(currency: "INR" = "INR"): Promise<CatalogRespon
   }
 }
 
-/** Published advisory board members (empty when none are published or core is unreachable). */
+/** Published advisory board members, read fresh so a change in /admin shows at once (empty when none are published or core is unreachable). */
 export async function getAdvisoryBoard(featuredOnly = false): Promise<AdvisoryMember[]> {
   try {
-    const { members } = await coreGet<{ members: AdvisoryMember[] }>(`/v1/public/advisory-board${featuredOnly ? "?featured=1" : ""}`, { revalidate: 120 });
+    const { members } = await coreGet<{ members: AdvisoryMember[] }>(`/v1/public/advisory-board${featuredOnly ? "?featured=1" : ""}`, { revalidate: 0 });
     return members;
   } catch {
     return [];

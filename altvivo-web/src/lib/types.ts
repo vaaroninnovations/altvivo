@@ -70,6 +70,8 @@ export interface AdvisoryMember {
   photoUrl: string | null;
   photoAlt: string | null;
   specializations: string[];
+  /** Advisor categories (ids from lib/advisory.ts), in display order. */
+  categories: string[];
   orcidId: string | null;
   scholarUrl: string | null;
   linkedinUrl: string | null;

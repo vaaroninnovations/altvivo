@@ -1,7 +1,7 @@
 /**
  * Advisor categories for Advisory Board members. Kept in step with
  * ADVISOR_CATEGORIES in altvivo-core/src/routes/admin.ts and the DB CHECK.
- * The scope text is for the admin CMS and letters only; it is not shown on the public site.
+ * The label is shown on public profile cards; the scope text is for the admin CMS and letters only.
  */
 export const ADVISOR_CATEGORIES = [
   { id: "SCIENTIFIC", label: "Scientific Advisor", scope: "Technical accuracy, R&D and validation methods, domain standards, publication strategy." },
