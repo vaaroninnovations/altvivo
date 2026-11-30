@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BookOpen, CreditCard, FlaskConical, GraduationCap, KeyRound, LifeBuoy, Microscope, Rocket, ScanEye, ShieldCheck, type LucideIcon } from "lucide-react";
+import { BookOpen, CreditCard, FlaskConical, GraduationCap, KeyRound, LifeBuoy, Microscope, PlayCircle, Rocket, ScanEye, ShieldCheck, type LucideIcon } from "lucide-react";
 import { ButtonLink, Card, SectionHeading } from "@/components/ui";
 import { legalInfo } from "@/lib/legal";
 import { getTrialOffer } from "@/lib/server/core";
@@ -16,6 +16,7 @@ interface Guide {
   intro: string;
   steps: [string, string][];
   tips?: string[];
+  video?: { file: string; title: string; length: string };
 }
 
 const guides = (days: number, support: string): { group: string; items: Guide[] }[] => [
@@ -32,6 +33,7 @@ const guides = (days: number, support: string): { group: string; items: Guide[] 
           ["Verify your email", `Open the verification link we send you. Your ${days} days of full access start automatically at that moment.`],
           ["Open an application", "Go to your Workspace. Each application you can use shows a Launch button."],
         ],
+        video: { file: "account", title: "Create your account and open your Workspace", length: "1:56" },
         tips: ["Already have an account? Just sign in: your free month starts automatically if you have not had one yet.", "You sign in once at altvivo.bio and stay signed in across XPRISM and aMaze."],
       },
     ],
@@ -49,8 +51,9 @@ const guides = (days: number, support: string): { group: string; items: Guide[] 
           ["Trying it on your own? Take the free month", `Any student who creates an account gets ${days} days free; choose "Student" as the role.`],
           ["Launch XPRISM from your Workspace", "Pick an experiment, read the aim and procedure, then run it. You can repeat an experiment as often as you like."],
           ["Record and submit", "Enter your readings, let XPRISM plot the result, and submit the experiment if your teacher has set it as an assignment."],
-          ["Keep your reports", "Export the report for your practical record. Files you save appear under Research vault in your Workspace."],
+          ["Keep your reports", "Print or save the experiment report for your practical record."],
         ],
+        video: { file: "student", title: "Student workflow: join a class, do the practical, submit", length: "4:18" },
         tips: ["Your account is personal. Do not share your password with classmates; each student needs their own account.", "If XPRISM says your college account is not active, ask your teacher to add you to the batch."],
       },
       {
@@ -61,10 +64,11 @@ const guides = (days: number, support: string): { group: string; items: Guide[] 
         steps: [
           ["Try it with your own class or data", `Create your account and verify your email. You get the full product, both applications, for ${days} days.`],
           ["Teaching with XPRISM", "Create batches, set experiments as assignments and review submissions. Marks sheets can be exported for your records."],
-          ["Analysing with aMaze", "Create a project, choose the assay (open field, elevated plus maze, Y-maze or Morris water maze), add your video and confirm the arena and zones that aMaze detects."],
+          ["Analysing with aMaze", "Create a project, choose the arena (open field, elevated plus maze, Y-maze, T-maze, radial arm maze, Barnes maze or Morris water maze), add your video and fit the arena and zones to it."],
           ["Read the results", "aMaze gives the track, time in each zone, entries, distance and speed, with an occupancy heatmap for each trial."],
-          ["Export", "Download results as CSV or JSON for your statistics software, and save reports to the vault."],
+          ["Export", "Download results as CSV, Excel or JSON for your statistics software, and PDF reports for your records."],
         ],
+        video: { file: "faculty", title: "Faculty workflow: set up a class, assign, grade and export", length: "3:27" },
         tips: ["Check the detected arena before you run a batch of videos: a correct arena is what makes the numbers comparable between trials.", "After the free month, XPRISM and aMaze are separate yearly subscriptions. One XPRISM account covers up to 100 students and 4 teachers."],
       },
       {
@@ -79,6 +83,7 @@ const guides = (days: number, support: string): { group: string; items: Guide[] 
           ["Keep your paperwork", "Tax invoices and payment history are under Billing in your Workspace, as PDFs."],
           ["Renew in time", "We email a reminder before a term ends. If you renew early, the new term starts when the current one ends."],
         ],
+        video: { file: "institute", title: "Institute workflow: two-factor sign-in, staff and college settings", length: "3:34" },
         tips: ["For a few videos, aMaze pay per use costs less; for regular work the yearly subscription does. A class of more than 100 students needs a second XPRISM account."],
       },
     ],
@@ -105,13 +110,14 @@ const guides = (days: number, support: string): { group: string; items: Guide[] 
         title: "aMaze: behaviour video tracking",
         intro: "Markerless tracking of rodents in standard mazes, with heatmaps and exportable measurements.",
         steps: [
-          ["Create a project", "Name it and choose the assay: open field, elevated plus maze, Y-maze or Morris water maze."],
+          ["Create a project", "Name it and choose the arena: open field, elevated plus maze, Y-maze, T-maze, radial arm maze, Barnes maze or Morris water maze."],
           ["Add a video", "Use a steady, top-down recording with even lighting. One animal per arena."],
-          ["Confirm the arena", "aMaze finds the arena and its zones automatically. Adjust them if needed, then start tracking."],
+          ["Confirm the arena", "Fit the arena to the video and drag the zones into place, then start tracking."],
           ["Review", "Check the path overlay, then read zone time, entries, distance and speed."],
-          ["Export", "Download the heatmap and the per-trial data as CSV or JSON."],
+          ["Export", "Download the data as CSV, Excel (XLSX) or JSON, PDF reports, and any chart as PNG or SVG."],
         ],
-        tips: ["Projects and settings are kept in your browser on the device you used, so continue a project on the same computer."],
+        video: { file: "researcher", title: "Researcher workflow: track a video in aMaze and export the results", length: "3:07" },
+        tips: ["Projects and settings are kept in your browser on the device you used, so continue a project on the same computer and keep your downloaded exports."],
       },
     ],
   },
@@ -162,7 +168,8 @@ export default async function DocsPage() {
       <section className="border-b border-line">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
           <SectionHeading eyebrow="Documentation" title="How to use AltVivo">
-            Short, step-by-step guides. Start with the one written for you, then look at the application you will use.
+            Short, step-by-step guides. Start with the one written for you, then look at the application you will use. For the full walkthrough of every function, see the{" "}
+            <a href="/onboarding" className="text-accent-ink underline">onboarding guides</a> for students, faculty, researchers and institutions.
           </SectionHeading>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {groups[1]!.items.map(({ id, Icon, title, intro }) => (
@@ -197,7 +204,7 @@ export default async function DocsPage() {
         <div className="min-w-0 space-y-14">
           {groups.map((g) => (
             <section key={g.group} aria-label={g.group} className="space-y-8">
-              {g.items.map(({ id, Icon, title, intro, steps, tips }) => (
+              {g.items.map(({ id, Icon, title, intro, steps, tips, video }) => (
                 <article key={id} id={id} className="scroll-mt-24">
                   <Card className="p-6 sm:p-8">
                     <div className="flex items-start gap-4">
@@ -209,6 +216,25 @@ export default async function DocsPage() {
                         <p className="mt-1 text-sm leading-relaxed text-muted">{intro}</p>
                       </div>
                     </div>
+                    {video && (
+                      <figure className="mt-6">
+                        <video
+                          controls
+                          preload="none"
+                          playsInline
+                          poster={`/videos/onboarding/${video.file}.jpg`}
+                          className="aspect-video w-full rounded-xl border border-line bg-surface-2"
+                          aria-label={`Video: ${video.title}`}
+                        >
+                          <source src={`/videos/onboarding/${video.file}.mp4`} type="video/mp4" />
+                        </video>
+                        <figcaption className="mt-2 flex items-center gap-2 text-xs text-muted">
+                          <PlayCircle className="size-3.5 shrink-0 text-accent-ink" aria-hidden />
+                          <span>{video.title}</span>
+                          <span className="readout ml-auto shrink-0">{video.length}</span>
+                        </figcaption>
+                      </figure>
+                    )}
                     <ol className="mt-6 space-y-4">
                       {steps.map(([head, body], n) => (
                         <li key={head} className="flex gap-4">

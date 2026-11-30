@@ -11,6 +11,7 @@ import { ButtonLink } from "./ui";
 export const NAV = [
   { href: "/about", label: "About us" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/onboarding", label: "Get started" },
   { href: "/docs", label: "Documentation" },
 ];
 
@@ -94,6 +95,7 @@ export function SiteFooter({ absolute = false }: { absolute?: boolean }) {
           ["aMaze", "https://amaze.altvivo.bio"],
           ["One month free", href("/free-month")],
           ["Pricing", href("/pricing")],
+          ["Get started", href("/onboarding")],
           ["Documentation", href("/docs")],
         ])}
         {col("Company", [
