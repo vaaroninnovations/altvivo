@@ -118,6 +118,7 @@ export function MemberCard({ member, compact = false }: { member: AdvisoryMember
   }, [compact, member.slug]);
   return (
     <article id={compact ? undefined : member.slug} className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-line bg-surface p-6 transition hover:border-accent/40">
+      <AdvisorType member={member} className="mb-4" />
       <div className="flex items-start gap-4">
         <Portrait member={member} />
         <div className="min-w-0">
@@ -127,7 +128,6 @@ export function MemberCard({ member, compact = false }: { member: AdvisoryMember
           <p className="text-sm text-muted">{member.affiliation}</p>
         </div>
       </div>
-      <AdvisorType member={member} className="mt-4" />
       {member.specializations.length > 0 && (
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Research specialisations">
           {member.specializations.map((s) => (
