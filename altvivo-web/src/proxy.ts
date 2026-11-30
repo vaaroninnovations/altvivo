@@ -20,6 +20,8 @@ export function proxy(request: NextRequest) {
     // Advisory-board portraits are served from the CMS media origin (any https CDN).
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
+    // Module demo videos are served from the public media bucket.
+    "media-src 'self' https://media.altvivo.bio",
     `connect-src 'self' ${API} https://challenges.cloudflare.com https://api.razorpay.com https://lumberjack.razorpay.com https://*.r2.cloudflarestorage.com${ga() ? " https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : ""}${DEV ? " ws: http://localhost:*" : ""}`,
     "frame-src https://challenges.cloudflare.com https://api.razorpay.com https://checkout.razorpay.com",
     "frame-ancestors 'self'",

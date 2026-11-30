@@ -4,6 +4,8 @@ import { ArrowRight, Check } from "lucide-react";
 import { ButtonLink, Card, SectionHeading } from "@/components/ui";
 import { commonSetup, moduleMatrix, roleGuides } from "@/lib/onboarding";
 import { getTrialOffer } from "@/lib/server/core";
+import { MODULE_VIDEOS } from "@/lib/module-videos";
+import { ModuleVideoGrid } from "./module-videos";
 import { AppPill, ROLE_ICON, Steps } from "./parts";
 
 export const metadata: Metadata = {
@@ -59,6 +61,17 @@ export default async function OnboardingPage() {
             </ButtonLink>
           </div>
         </Card>
+
+        <section id="module-videos" aria-labelledby="module-videos-title" className="scroll-mt-24">
+          <p className="eyebrow">Demo videos</p>
+          <h2 id="module-videos-title" className="mt-2 text-2xl">Watch every XPRISM module</h2>
+          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted">
+            A narrated, step-by-step run of each of the {MODULE_VIDEOS.length} experiments, from setting up the bench to the viva and report. Pick a category, then press play.
+          </p>
+          <div className="mt-6">
+            <ModuleVideoGrid />
+          </div>
+        </section>
 
         <Card className="p-6 sm:p-8">
           <p className="eyebrow">Modules by role</p>
