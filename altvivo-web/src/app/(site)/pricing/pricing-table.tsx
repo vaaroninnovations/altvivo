@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Check, GraduationCap, Mail, Minus, Users, Video } from "lucide-react";
+import { ArrowRight, Check, Mail, Minus, Video } from "lucide-react";
 import { AppLogo, hasAppLogo } from "@/components/brand";
 import { CheckoutDialog, type Viewer } from "@/components/checkout";
 import { Dialog } from "@/components/client";
 import { ContactForm } from "@/components/contact";
 import { Button, ButtonLink, Card, Pill, cx } from "@/components/ui";
+import { XprismPlans } from "@/components/xprism-plans";
 import { BuyAnalysesDialog } from "@/components/usage";
 import { formatMoney, perMonth } from "@/lib/money";
 import { AMAZE_PER_VIDEO_PAISE, XPRISM_STUDENTS, XPRISM_TEACHERS } from "@/lib/pricing";
@@ -101,48 +102,19 @@ export function PricingView({
 
   return (
     <>
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        {/* ------------------------------------------------------- XPRISM */}
-        {xprism && (
-          <Card id="xprism" className={cx("flex scroll-mt-24 flex-col p-7 sm:p-9", focusApp === "xprism" && "ring-2 ring-accent")}>
-            <ProductHead app={app("xprism")} fallback="XPRISM" />
-            <p className="mt-5 text-sm leading-relaxed text-muted">{xprism.description}</p>
-            <div className="mt-6">
-              <Price amount={formatMoney(xprism.prices[currency], currency, { whole: true })} unit="per year, per account" note={gst(xprism)} />
-            </div>
-            <dl className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-line bg-surface-2/60 p-4">
-                <dt className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-subtle">
-                  <GraduationCap className="size-4 text-accent-ink" aria-hidden /> Students
-                </dt>
-                <dd className="readout mt-1 text-2xl font-semibold">{XPRISM_STUDENTS}</dd>
-                <dd className="text-xs text-muted">per account</dd>
-              </div>
-              <div className="rounded-xl border border-line bg-surface-2/60 p-4">
-                <dt className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-subtle">
-                  <Users className="size-4 text-accent-ink" aria-hidden /> Teachers
-                </dt>
-                <dd className="readout mt-1 text-2xl font-semibold">{XPRISM_TEACHERS}</dd>
-                <dd className="text-xs text-muted">per account</dd>
-              </div>
-            </dl>
-            <div className="mt-6 flex-1">
-              <Features items={xprism.features} />
-            </div>
-            <div className="mt-7">
-              <BuyButton plan={xprism} label="Subscribe to XPRISM" onBuy={() => setCheckout(xprism)} />
-            </div>
-            <p className="mt-3 text-center text-xs text-subtle">More than {XPRISM_STUDENTS} students? Take a second account.</p>
-          </Card>
-        )}
+      {/* ------------------------------------------------------- XPRISM */}
+      <div id="xprism" className="mt-14 scroll-mt-24">
+        <XprismPlans viewer={{ name: viewer.name, email: viewer.email }} />
+      </div>
 
+      <div className="mt-20">
         {/* -------------------------------------------------------- aMaze */}
         {amaze && (
           <Card id="amaze" className={cx("flex scroll-mt-24 flex-col p-7 sm:p-9", focusApp === "amaze" && "ring-2 ring-accent")}>
             <ProductHead app={app("amaze")} fallback="aMaze" />
             <p className="mt-5 text-sm leading-relaxed text-muted">Rodent behaviour video tracking. Choose a yearly subscription, or pay only for the videos you analyse.</p>
 
-            <div className="mt-6 grid flex-1 gap-4">
+            <div className="mt-6 grid flex-1 gap-4 md:grid-cols-2">
               <div className="flex flex-col rounded-2xl border border-accent/40 bg-surface p-5">
                 <p className="eyebrow">Option 1 · Annual</p>
                 <div className="mt-3">

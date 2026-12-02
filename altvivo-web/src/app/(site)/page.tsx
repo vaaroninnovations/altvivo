@@ -4,6 +4,7 @@ import { HeroReadout } from "@/components/hero-readout";
 import { HeroVideos } from "@/components/hero-videos";
 import { Reveal } from "@/components/motion";
 import { TrialSteps } from "@/components/trial";
+import { XprismPlans } from "@/components/xprism-plans";
 import { ButtonLink, Card, SectionHeading, StatusBadge } from "@/components/ui";
 import { isAvailable } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
@@ -225,6 +226,11 @@ export default async function HomePage() {
           </div>
           <TrialSteps days={offer.days} />
         </div>
+      </section>
+
+      {/* --------------------------------------------------- XPRISM plans */}
+      <section id="xprism-plans" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-24 sm:px-6">
+        <XprismPlans />
       </section>
 
       {/* ---------------------------------------------------------- pillars */}
